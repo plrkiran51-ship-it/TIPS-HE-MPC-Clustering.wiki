@@ -29,3 +29,47 @@
 git clone https://github.com/plrkiran51-ship-it/TIPS-HE-MPC-Clustering.git
 cd TIPS-HE-MPC-Clustering
 git checkout HE
+
+##  Step 2 — Install OpenFHE
+git clone https://github.com/openfheorg/openfhe-development.git
+cd openfhe-development
+mkdir build && cd build
+cmake .. -DBUILD_EXTRAS=ON -DCMAKE_BUILD_TYPE=Release
+make -j$(nproc)
+sudo make install
+cd ../..
+
+Verify: ls /usr/local/lib | grep OpenFHE
+
+## Step 3 — Install yaml-cpp
+brew install yaml-cpp
+
+## Step 4 — Build the HE Pipeline
+mkdir build && cd build
+cmake .. -DOpenFHE_DIR=/usr/local/lib/cmake/OpenFHE
+make -j$(nproc)
+
+##Step 4 — Build the HE Pipeline
+mkdir build && cd build
+cmake .. -DOpenFHE_DIR=/usr/local/lib/cmake/OpenFHE
+make -j$(nproc)
+
+Expected: ./build/tips_he_cluster binary created.
+
+##Step 5 — Python Dependencies
+
+pip install -r requirements.txt
+
+## Step 6 — Docker (MPC Workers)
+docker build -t tips-mpc-worker:latest .
+
+##Troubleshooting examples
+If error persists OpenFHE not found by CMake:
+export OpenFHE_DIR=/usr/local/lib/cmake/OpenFHE
+cmake .. -DOpenFHE_DIR=$OpenFHE_DIR
+
+Port conflict on Flask API:
+Edit src/api/app.py and change port=5000 to port=5001
+
+Apple M1 — OpenFHE build fails:
+cmake .. -DBUILD_EXTRAS=ON -DCMAKE_OSX_ARCHITECTURES=arm64
