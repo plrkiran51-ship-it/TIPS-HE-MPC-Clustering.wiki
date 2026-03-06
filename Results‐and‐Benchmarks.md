@@ -85,5 +85,5 @@ versus a pure-MPC approach by offloading distance computation to CKKS batching.
    security/performance trade-off for threat intelligence applications
 3. **Scaling is near-linear** — 10× dataset increase = ~10× runtime, 
    confirming predictable scalability
-4. **MPC argmin offload** — reduces total pipeline time by ~59% versus 
+4. **MPC argmin offload** — reduces total pipeline time improved by comparing
    pure-MPC approach while maintaining the same privacy guarantees
